@@ -1,0 +1,4261 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BITE BETTER — 일상의 작은 순간을 맛있게">
+<title>BITE BETTER | Eat curious.</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+:root {
+  --bg:#f8f7f0;
+  --text:#25291f;
+  --green:#dce7b5;
+  --peach:#e8c6a5;
+  --muted:#77796e;
+  --line:#c7c8bb;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Pretendard',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+body.drawer-open {
+  overflow:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  color:inherit;
+}
+
+img {
+  display:block;
+  width:100%;
+  object-fit:cover;
+}
+
+p {
+  font-size:13px;
+  line-height:1.8;
+}
+
+h1,h2,h3,p {
+  word-break:keep-all;
+}
+
+h2 {
+  font-size:clamp(29px,4.5vw,55px);
+  letter-spacing:-.055em;
+  line-height:1.1;
+  margin:12px 0;
+  font-weight:800;
+}
+
+.tiny {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+.between {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.section {
+  padding:65px 4%;
+}
+
+.section-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.section-head h2 {
+  margin-bottom:0;
+}
+
+.arrow {
+  width:37px;
+  height:37px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid currentColor;
+  border-radius:50%;
+  background:none;
+  font-size:19px;
+  color:inherit;
+  flex-shrink:0;
+  transition:transform .35s,background .35s,color .35s;
+}
+
+.arrow:hover {
+  transform:rotate(15deg);
+  background:var(--text);
+  color:#fff;
+}
+
+.textbtn {
+  border:0;
+  border-bottom:1px solid;
+  background:none;
+  font-size:11px;
+  padding:8px 0;
+  white-space:nowrap;
+}
+
+.solid {
+  background:var(--text);
+  color:#fff;
+  border:0;
+  padding:14px 22px;
+  font-size:12px;
+  margin-top:12px;
+  transition:background .3s,transform .3s;
+}
+
+.solid:hover {
+  background:#50613c;
+  transform:translateY(-2px);
+}
+
+.imgwrap {
+  overflow:hidden;
+}
+
+.imgwrap img {
+  transition:transform .8s var(--ease);
+}
+
+/* ========================================
+   SCROLL PROGRESS
+======================================== */
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  z-index:999;
+  pointer-events:none;
+}
+
+.progress-bar {
+  width:0;
+  height:100%;
+  background:#82994b;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  padding:23px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--text);
+}
+
+.logo {
+  font-size:29px;
+  font-weight:1000;
+  letter-spacing:-2px;
+  line-height:.83;
+}
+
+.header .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+
+.header .logo img {
+  width:130px;
+  height:auto;
+  object-fit:contain;
+}
+
+/* 모바일 로고 크기 */
+@media(max-width:650px) {
+  .header .logo img {
+    width:100px;
+  }
+}
+
+.logo span {
+  color:#8ca24e;
+}
+
+.nav {
+  display:flex;
+  gap:23px;
+  font-size:11px;
+  font-weight:700;
+  align-items:center;
+}
+
+.nav button {
+  border:0;
+  background:none;
+  font-size:11px;
+  font-weight:700;
+  padding:0;
+}
+
+.nav a {
+  position:relative;
+}
+
+.nav a::after {
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:1px;
+  background:currentColor;
+  transition:width .3s;
+}
+
+.nav a:hover::after {
+  width:100%;
+}
+
+/* ========================================
+   INTRO TYPOGRAPHY
+======================================== */
+
+.intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  padding:40px 4% 25px;
+  gap:20px;
+}
+
+.intro h1 {
+  font-size:clamp(55px,12vw,165px);
+  font-weight:1000;
+  line-height:.9;
+  letter-spacing:-.09em;
+  margin:0;
+  overflow:hidden;
+}
+
+.intro h1 span {
+  display:inline-block;
+  animation:rise 1.2s var(--ease) both;
+}
+
+.intro p {
+  max-width:220px;
+  margin:0;
+  animation:fadeIn 1.5s both;
+}
+
+.edition {
+  margin:0 4% 13px;
+  border-top:1px solid;
+  padding-top:12px;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* ========================================
+   MAIN MOSAIC
+======================================== */
+
+.mosaic {
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:10px;
+  margin:0 4%;
+}
+
+/* ========================================
+   MAIN HERO CAROUSEL
+======================================== */
+
+.feature {
+  position:relative;
+  min-height:460px;
+  overflow:hidden;
+  background:#353a2e;
+  animation:maskReveal 1.3s var(--ease) both;
+}
+
+.hero-carousel {
+  isolation:isolate;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;
+}
+
+.hero-carousel:active {
+  cursor:grabbing;
+}
+
+.hero-slides {
+  position:absolute;
+  inset:0;
+}
+
+.hero-slide {
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  overflow:hidden;
+  pointer-events:none;
+  transition:opacity 1s ease,visibility 1s;
+}
+
+.hero-slide.active {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:1;
+}
+
+.hero-slide img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1);
+  transition:transform 6.5s linear;
+  pointer-events:none;
+}
+
+.hero-slide.active img {
+  transform:scale(1.08);
+}
+
+.hero-slide::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(0,0,0,.03) 0%,
+    rgba(0,0,0,.05) 25%,
+    rgba(0,0,0,.25) 55%,
+    rgba(0,0,0,.75) 100%
+  );
+  pointer-events:none;
+}
+
+.feature-copy {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:65px;
+  padding:25px;
+  width:100%;
+  color:#fff;
+  z-index:2;
+}
+
+.feature-copy h2 {
+  font-size:clamp(30px,4.5vw,60px);
+  line-height:1.02;
+  letter-spacing:-.055em;
+  font-weight:800;
+  margin:12px 0;
+}
+
+.feature-copy p {
+  font-size:13px;
+  margin-bottom:0;
+}
+
+.hero-slide.active .feature-copy .tiny {
+  animation:heroTextReveal .8s var(--ease) both;
+}
+
+.hero-slide.active .feature-copy h2 {
+  animation:heroTextReveal 1s var(--ease) .12s both;
+}
+
+.hero-slide.active .feature-copy p {
+  animation:heroTextReveal 1s var(--ease) .24s both;
+}
+
+.hero-slide.active .feature-copy .arrow {
+  animation:heroTextReveal 1s var(--ease) .3s both;
+}
+
+.feature-copy .arrow:hover {
+  background:#fff;
+  color:var(--text);
+}
+
+/* CAROUSEL CONTROLS */
+
+.hero-controls {
+  position:absolute;
+  bottom:0;
+  left:25px;
+  right:25px;
+  height:65px;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  border-top:1px solid rgba(255,255,255,.3);
+  color:#fff;
+}
+
+.hero-pagination {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+#heroCurrent {
+  font-size:14px;
+  font-weight:800;
+}
+
+.hero-divider,
+#heroTotal {
+  opacity:.55;
+}
+
+.hero-progress {
+  position:relative;
+  flex:1;
+  height:2px;
+  overflow:hidden;
+  background:rgba(255,255,255,.25);
+}
+
+.hero-progress-fill {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#fff;
+  transform:scaleX(0);
+  transform-origin:left center;
+}
+
+.hero-buttons {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.hero-buttons button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:50%;
+  color:#fff;
+  background:transparent;
+  font-size:15px;
+  transition:background .3s,color .3s,border-color .3s;
+}
+
+.hero-buttons button:hover {
+  background:#fff;
+  color:var(--text);
+  border-color:#fff;
+}
+
+#heroPause {
+  font-size:12px;
+}
+
+/* ========================================
+   RIGHT SIDE CONTENT
+======================================== */
+
+.side {
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:10px;
+}
+
+.note {
+  background:var(--green);
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+  animation:fadeIn 1.4s both;
+}
+
+.note > *:not(.flower) {
+  position:relative;
+  z-index:1;
+}
+
+.note h2 {
+  font-size:clamp(26px,4vw,45px);
+}
+
+.flower {
+  position:absolute;
+  font-size:190px;
+  right:-40px;
+  bottom:-70px;
+  line-height:1;
+  color:#b5c78a;
+  animation:rotateGraphic 30s linear infinite;
+  pointer-events:none;
+}
+
+.stamp {
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  background:var(--green);
+  z-index:5;
+  display:grid;
+  place-items:center;
+  color:var(--text);
+  pointer-events:none;
+}
+
+.stamp svg {
+  width:100%;
+  height:100%;
+  animation:rotateGraphic 22s linear infinite;
+}
+
+.stamp b {
+  position:absolute;
+  font-size:30px;
+}
+
+.tile {
+  position:relative;
+  overflow:hidden;
+  min-height:200px;
+  cursor:pointer;
+  background:#ddd4c7;
+}
+
+.tile img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  transition:transform .85s var(--ease);
+}
+
+.tile:hover img {
+  transform:scale(1.07);
+}
+
+.tile-label {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#f2d2ad;
+  padding:17px;
+  font-size:15px;
+  font-weight:800;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* ========================================
+   BRAND BENEFITS
+======================================== */
+
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:25px 4% 0;
+  border-top:1px solid;
+  border-bottom:1px solid;
+}
+
+.benefit {
+  padding:24px 15px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  border-right:1px solid;
+  transition:background .3s;
+}
+
+.benefit:hover {
+  background:#e8eadc;
+}
+
+.benefit:last-child {
+  border:0;
+}
+
+.benefit svg {
+  width:35px;
+  height:35px;
+  flex-shrink:0;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  transition:transform .4s;
+}
+
+.benefit:hover svg {
+  transform:rotate(-12deg);
+}
+
+.benefit strong {
+  font-size:13px;
+  display:block;
+  margin-bottom:6px;
+}
+
+.benefit small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* ========================================
+   PRODUCT SHOP
+======================================== */
+
+.shop {
+  display:grid;
+  grid-template-columns:165px 1fr;
+  gap:24px;
+}
+
+.filters {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:16px;
+  margin-top:25px;
+}
+
+.filter {
+  border:0;
+  background:none;
+  padding:0;
+  font-size:13px;
+  color:var(--muted);
+  transition:transform .3s;
+}
+
+.filter:hover {
+  transform:translateX(5px);
+}
+
+.filter.active {
+  font-weight:800;
+  color:var(--text);
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+
+.shelf {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px 12px;
+}
+
+.product {
+  cursor:pointer;
+  min-width:0;
+  transition:transform .4s;
+}
+
+.product:hover {
+  transform:translateY(-5px);
+}
+
+.photo {
+  position:relative;
+  aspect-ratio:1/1.1;
+  background:#e7e6da;
+  overflow:hidden;
+}
+
+.photo img {
+  height:100%;
+  transition:transform .8s var(--ease);
+}
+
+.product:hover img {
+  transform:scale(1.07);
+}
+
+.tag {
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:var(--bg);
+  font-size:9px;
+  font-weight:800;
+  padding:7px 10px;
+}
+
+.quick {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  border:0;
+  background:var(--bg);
+  padding:13px;
+  font-size:10px;
+  font-weight:700;
+  transform:translateY(150%);
+  transition:transform .4s var(--ease),background .3s,color .3s;
+}
+
+.product:hover .quick,
+.product:focus-within .quick {
+  transform:translateY(0);
+}
+
+.quick:hover {
+  background:var(--text);
+  color:#fff;
+}
+
+.product h3 {
+  font-size:14px;
+  margin:12px 0 6px;
+}
+
+.product small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.price {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  margin-top:8px;
+}
+
+.price button {
+  border:0;
+  background:none;
+  font-size:22px;
+  transition:transform .3s;
+}
+
+.price button:hover {
+  transform:rotate(90deg);
+}
+
+/* ========================================
+   SEASONAL CAMPAIGN
+======================================== */
+
+.campaign {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--peach);
+  margin:0 4%;
+  position:relative;
+  overflow:hidden;
+}
+
+.campaign img {
+  height:100%;
+  min-height:340px;
+  transition:transform .9s;
+}
+
+.campaign:hover img {
+  transform:scale(1.035);
+}
+
+.campaign-copy {
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  position:relative;
+  z-index:1;
+}
+
+.campaign-copy h2 {
+  font-size:clamp(35px,6vw,70px);
+}
+
+.pill {
+  display:inline-block;
+  border:1px solid;
+  border-radius:40px;
+  padding:8px 14px;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* ========================================
+   INFINITE MARQUEE
+======================================== */
+
+.ticker {
+  overflow:hidden;
+  white-space:nowrap;
+  border-top:1px solid;
+  border-bottom:1px solid;
+  margin-top:50px;
+  padding:15px 0;
+  background:var(--green);
+}
+
+.ticker-inner {
+  display:flex;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.5px;
+  will-change:transform;
+}
+
+.ticker-group {
+  display:flex;
+  flex:none;
+  align-items:center;
+}
+
+.ticker-group span {
+  flex:none;
+  white-space:nowrap;
+  padding-right:30px;
+}
+
+/* ========================================
+   RECIPES
+======================================== */
+
+.recipe-grid {
+  display:grid;
+  grid-template-columns:1.25fr 1fr 1fr;
+  gap:12px;
+}
+
+.recipe {
+  cursor:pointer;
+}
+
+.recipe:hover img,
+.routine-card:hover img {
+  transform:scale(1.07);
+}
+
+.recipe img {
+  height:230px;
+}
+
+.recipe:first-child img {
+  height:280px;
+}
+
+.recipe h3 {
+  font-size:17px;
+  line-height:1.4;
+  margin:10px 0;
+}
+
+.recipe .meta {
+  display:flex;
+  gap:12px;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.recipe p {
+  font-size:11px;
+  margin:0;
+  color:var(--muted);
+}
+
+/* ========================================
+   DAILY ROUTINE
+======================================== */
+
+.routine {
+  background:#e8eadc;
+  padding:45px 4%;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:30px;
+  align-items:center;
+}
+
+.routine-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.routine-card {
+  cursor:pointer;
+}
+
+.routine-card img {
+  height:170px;
+}
+
+.routine-card h3 {
+  font-size:14px;
+  margin:10px 0 4px;
+}
+
+.routine-card small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* ========================================
+   CUSTOMER REVIEWS
+======================================== */
+
+.reviews {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.review {
+  border:1px solid var(--line);
+  padding:23px;
+  transition:background .35s,transform .35s;
+}
+
+.review:hover {
+  background:#e8eadc;
+  transform:translateY(-5px);
+}
+
+.stars {
+  color:#647b38;
+  letter-spacing:3px;
+  font-size:15px;
+}
+
+.review p {
+  font-size:13px;
+  min-height:65px;
+}
+
+.review small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.review-product {
+  border-top:1px solid #d4d5c8;
+  margin-top:18px;
+  padding-top:13px;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* ========================================
+   BRAND JOURNAL
+======================================== */
+
+.journal {
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  border:1px solid;
+  margin:0 4%;
+  overflow:hidden;
+}
+
+.journal-copy {
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.journal img {
+  height:100%;
+  min-height:310px;
+  transition:transform .8s;
+}
+
+.journal:hover img {
+  transform:scale(1.04);
+}
+
+/* ========================================
+   LIFESTYLE GALLERY
+======================================== */
+
+.social-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+
+.social-grid button {
+  border:0;
+  padding:0;
+  background:none;
+  overflow:hidden;
+  position:relative;
+}
+
+.social-grid img {
+  aspect-ratio:1;
+  transition:transform .5s,filter .5s;
+}
+
+.social-grid button::after {
+  content:'↗';
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:25px;
+  opacity:0;
+  transition:opacity .3s;
+}
+
+.social-grid button:hover img {
+  transform:scale(1.08);
+  filter:brightness(.7);
+}
+
+.social-grid button:hover::after {
+  opacity:1;
+}
+
+/* ========================================
+   NEWSLETTER
+======================================== */
+
+.newsletter {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  gap:25px;
+  background:var(--green);
+  padding:45px 4%;
+  position:relative;
+  overflow:hidden;
+}
+
+.newsletter h2 {
+  font-size:clamp(28px,4vw,47px);
+}
+
+.newsletter form {
+  display:flex;
+  border-bottom:1px solid;
+}
+
+.newsletter input {
+  flex:1;
+  min-width:0;
+  border:0;
+  background:none;
+  padding:15px 0;
+  outline:none;
+  font-size:13px;
+}
+
+.newsletter button {
+  border:0;
+  background:none;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+  padding:40px 4% 20px;
+  background:var(--text);
+  color:var(--bg);
+}
+
+.footgrid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:20px;
+}
+
+.footer-logo img {
+  width:180px;
+  height:auto;
+  object-fit:contain;
+  filter:brightness(0) invert(1);
+}
+
+.footer p,
+.footer a {
+  font-size:11px;
+  color:#b8bcad;
+  line-height:2;
+}
+
+.footer a:hover {
+  color:#fff;
+}
+
+.copyright {
+  border-top:1px solid #565b4d;
+  margin-top:30px;
+  padding-top:18px;
+  font-size:9px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+/* ========================================
+   SIDE DRAWER
+======================================== */
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.47);
+  z-index:1000;
+  justify-content:flex-end;
+}
+
+.overlay.open {
+  display:flex;
+}
+
+.drawer {
+  width:min(440px,100%);
+  height:100%;
+  overflow:auto;
+  background:var(--bg);
+  padding:25px;
+  animation:drawerIn .45s var(--ease);
+  box-shadow:-10px 0 35px rgba(0,0,0,.1);
+}
+
+.drawer img {
+  max-height:320px;
+}
+
+.drawer h2 {
+  font-size:28px;
+}
+
+.drawer .solid {
+  width:100%;
+}
+
+.close {
+  float:right;
+  border:0;
+  background:none;
+  font-size:26px;
+}
+
+.drawer-clear {
+  clear:both;
+  height:15px;
+}
+
+.cartrow {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:15px 0;
+  border-bottom:1px solid #ccc;
+  font-size:13px;
+}
+
+.cartrow button {
+  border:1px solid #aaa;
+  background:none;
+  padding:5px 9px;
+}
+
+.login-input {
+  width:100%;
+  padding:14px;
+  border:1px solid #aaa;
+  background:none;
+  margin:10px 0;
+  outline:none;
+}
+
+.recipe-index-item {
+  margin-bottom:25px;
+  cursor:pointer;
+}
+
+/* ========================================
+   TOAST
+======================================== */
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,15px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  background:var(--text);
+  color:#fff;
+  padding:14px 20px;
+  font-size:12px;
+  z-index:2000;
+  white-space:nowrap;
+  transition:all .3s;
+}
+
+.toast.show {
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+
+.topbtn {
+  position:fixed;
+  right:16px;
+  bottom:18px;
+  width:38px;
+  height:38px;
+  border:1px solid;
+  background:var(--bg);
+  border-radius:50%;
+  z-index:90;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:all .3s;
+}
+
+.topbtn.visible {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.topbtn:hover {
+  background:var(--text);
+  color:#fff;
+}
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.reveal {
+  transition:opacity .8s,transform .85s var(--ease);
+  transition-delay:var(--delay,0ms);
+}
+
+.reveal.pending {
+  opacity:0;
+  transform:translateY(25px);
+}
+
+.product.reveal:not(.pending):hover,
+.review.reveal:not(.pending):hover {
+  transform:translateY(-5px);
+  transition-delay:0ms;
+}
+
+/* ========================================
+   KEYFRAMES
+======================================== */
+
+@keyframes rise {
+  from {
+    transform:translateY(110%);
+  }
+  to {
+    transform:translateY(0);
+  }
+}
+
+@keyframes maskReveal {
+  from {
+    clip-path:inset(100% 0 0 0);
+  }
+  to {
+    clip-path:inset(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes rotateGraphic {
+  to {
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform:translateX(0);
+  }
+  to {
+    transform:translateX(-50%);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform:translateX(100%);
+  }
+  to {
+    transform:translateX(0);
+  }
+}
+
+@keyframes heroTextReveal {
+  from {
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media(max-width:1024px) {
+
+  .feature {
+    min-height:400px;
+  }
+
+  .feature-copy h2 {
+    font-size:clamp(28px,4.5vw,48px);
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media(max-width:650px) {
+
+  .header {
+    padding:20px 4%;
+  }
+
+  .nav {
+    gap:10px;
+  }
+
+  .nav a:nth-child(2),
+  .nav a:nth-child(3) {
+    display:none;
+  }
+
+  .intro {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .intro h1 {
+    font-size:16vw;
+  }
+
+  .intro p {
+    max-width:none;
+  }
+
+  .mosaic {
+    grid-template-columns:1fr;
+  }
+
+  .feature {
+    min-height:340px;
+  }
+
+  .feature-copy {
+    bottom:52px;
+    padding:18px;
+  }
+
+  .feature-copy h2 {
+    font-size:clamp(27px,7vw,42px);
+  }
+
+  .feature-copy p {
+    font-size:11px;
+  }
+
+  .hero-controls {
+    left:18px;
+    right:18px;
+    height:52px;
+    gap:12px;
+  }
+
+  .hero-buttons {
+    gap:5px;
+  }
+
+  .hero-buttons button {
+    width:28px;
+    height:28px;
+    font-size:13px;
+  }
+
+  .hero-pagination {
+    font-size:10px;
+  }
+
+  .stamp {
+    width:80px;
+    height:80px;
+  }
+
+  .stamp b {
+    font-size:24px;
+  }
+
+  .side {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+
+  .note {
+    padding:15px;
+  }
+
+  .note h2 {
+    font-size:25px;
+  }
+
+  .flower {
+    font-size:125px;
+  }
+
+  .tile {
+    min-height:180px;
+  }
+
+  .tile-label {
+    font-size:12px;
+    padding:12px;
+  }
+
+  .benefit {
+    flex-direction:column;
+    text-align:center;
+    padding:15px 5px;
+    gap:8px;
+  }
+
+  .benefit strong {
+    font-size:11px;
+  }
+
+  .benefit small {
+    font-size:9px;
+  }
+
+  .section {
+    padding:42px 4%;
+  }
+
+  .shop {
+    grid-template-columns:1fr;
+  }
+
+  .filters {
+    flex-direction:row;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+
+  .shelf {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .quick {
+    transform:none;
+    padding:8px;
+  }
+
+  .campaign {
+    grid-template-columns:1fr;
+  }
+
+  .campaign img {
+    height:250px;
+    min-height:0;
+  }
+
+  .campaign-copy {
+    padding:25px;
+  }
+
+  .recipe-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .recipe:first-child {
+    grid-column:1/-1;
+  }
+
+  .recipe img {
+    height:160px;
+  }
+
+  .recipe:first-child img {
+    height:250px;
+  }
+
+  .routine {
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .routine-card img {
+    height:120px;
+  }
+
+  .reviews {
+    display:flex;
+    overflow:auto;
+    scroll-snap-type:x mandatory;
+  }
+
+  .review {
+    min-width:80%;
+    scroll-snap-align:start;
+  }
+
+  .journal {
+    grid-template-columns:1fr;
+  }
+
+  .journal img {
+    min-height:0;
+    height:230px;
+  }
+
+  .social-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .social-grid button:nth-child(n+4) {
+    display:none;
+  }
+
+  .newsletter {
+    grid-template-columns:1fr;
+  }
+
+  .footgrid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .footgrid > div:first-child {
+    grid-column:1/-1;
+  }
+
+}
+
+@media(hover:none) {
+
+  .quick {
+    transform:none;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation:none !important;
+    transition:none !important;
+  }
+
+  .reveal.pending {
+    opacity:1;
+    transform:none;
+  }
+
+  .hero-slide.active img {
+    transform:none;
+  }
+
+}
+
+.ticker-top {
+  margin:25px 4% 0;
+}
+
+</style>
+</head>
+
+<body id="top">
+
+<!-- SCROLL PROGRESS -->
+
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+  <a class="logo" href="#top" aria-label="BITE BETTER 홈">
+  <img src="img/logo.png" alt="BITE BETTER">
+</a>
+
+  <nav class="nav" aria-label="주 메뉴">
+
+    <a href="#shop">SHOP</a>
+    <a href="#recipes">RECIPES</a>
+    <a href="#journal">JOURNAL</a>
+
+    <button type="button" onclick="openLogin()">
+      LOGIN
+    </button>
+
+    <button type="button" onclick="openCart()">
+      BAG (<span id="cartCount">0</span>)
+    </button>
+
+  </nav>
+
+</header>
+
+<main>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+  <h1>
+    <span>Eat curious.</span>
+  </h1>
+
+  <p>
+    평범한 일상에 더하는 새로운 맛.<br>
+    당신의 식탁을 조금 더 재미있게.
+  </p>
+
+</section>
+
+<div class="edition tiny">
+
+  <span>THE GOOD FOOD EDIT.</span>
+  <span>VOL. 01 — 2026</span>
+
+</div>
+
+<!-- ========================================
+     MAIN MOSAIC
+======================================== -->
+
+<section class="mosaic">
+
+  <!-- MAIN HERO CAROUSEL -->
+
+  <div
+    class="feature hero-carousel"
+    id="heroCarousel"
+    role="region"
+    aria-roledescription="캐러셀"
+    aria-label="메인 브랜드 콘텐츠"
+  >
+
+    <div class="hero-slides">
+
+      <!-- SLIDE 01 -->
+
+      <div class="hero-slide active" aria-hidden="false">
+
+        <img
+  src="img/caroucel1.jpg"
+  alt="그래놀라 아침 식사"
+  fetchpriority="high"
+>
+
+        <div class="feature-copy">
+
+          <div class="tiny">
+            01 / THE MORNING EDIT
+          </div>
+
+          <div class="between">
+
+            <h2>
+              Wake up<br>
+              to something good.
+            </h2>
+
+            <button
+              class="arrow"
+              type="button"
+              onclick="openProduct(0)"
+              aria-label="그래놀라 상품 보기"
+            >
+              ↗
+            </button>
+
+          </div>
+
+          <p>
+            기분 좋은 하루를 여는 맛있는 시작.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- SLIDE 02 -->
+
+      <div class="hero-slide" aria-hidden="true">
+
+        <img
+  src="img/caroucel2.jpg"
+  alt="프리미엄 다크 초콜릿"
+  fetchpriority="high"
+>
+
+        <div class="feature-copy">
+
+          <div class="tiny">
+            02 / THE SWEET EDIT
+          </div>
+
+          <div class="between">
+
+            <h2>
+              Little bites.<br>
+              Big happiness.
+            </h2>
+
+            <button
+              class="arrow"
+              type="button"
+              onclick="openProduct(1)"
+              aria-label="초콜릿 상품 보기"
+              tabindex="-1"
+            >
+              ↗
+            </button>
+
+          </div>
+
+          <p>
+            평범한 오후를 특별하게 만드는 달콤한 한 입.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- SLIDE 03 -->
+
+      <div class="hero-slide" aria-hidden="true">
+
+        <img
+  src="img/caroucel3.jpg"
+  alt="신선한 식재료와 샐러드"
+  fetchpriority="high"
+>
+
+        <div class="feature-copy">
+
+          <div class="tiny">
+            03 / THE FRESH EDIT
+          </div>
+
+          <div class="between">
+
+            <h2>
+              Fresh flavors.<br>
+              New discoveries.
+            </h2>
+
+            <button
+              class="arrow"
+              type="button"
+              onclick="openProduct(5)"
+              aria-label="올리브오일 상품 보기"
+              tabindex="-1"
+            >
+              ↗
+            </button>
+
+          </div>
+
+          <p>
+            신선한 재료에서 발견하는 새로운 즐거움.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ROTATING STAMP -->
+
+    <div class="stamp" aria-hidden="true">
+
+      <svg viewBox="0 0 100 100">
+
+        <defs>
+          <path
+            id="stampCircle"
+            d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"
+          />
+        </defs>
+
+        <text
+          font-size="10.5"
+          font-weight="800"
+          letter-spacing="1.5"
+          fill="currentColor"
+        >
+          <textPath href="#stampCircle">
+            FRESH TASTE ✳ EVERY DAY ✳
+          </textPath>
+        </text>
+
+      </svg>
+
+      <b>✳</b>
+
+    </div>
+
+    <!-- CAROUSEL CONTROLS -->
+
+    <div class="hero-controls">
+
+      <div class="hero-pagination">
+
+        <span id="heroCurrent">01</span>
+        <span class="hero-divider">/</span>
+        <span id="heroTotal">03</span>
+
+      </div>
+
+      <div class="hero-progress" aria-hidden="true">
+
+        <div
+          class="hero-progress-fill"
+          id="heroProgress"
+        ></div>
+
+      </div>
+
+      <div class="hero-buttons">
+
+        <button
+          type="button"
+          id="heroPrev"
+          aria-label="이전 슬라이드"
+        >
+          ←
+        </button>
+
+        <button
+          type="button"
+          id="heroNext"
+          aria-label="다음 슬라이드"
+        >
+          →
+        </button>
+
+        <button
+          type="button"
+          id="heroPause"
+          aria-label="자동재생 일시정지"
+        >
+          Ⅱ
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE CONTENT -->
+
+  <div class="side">
+
+    <div class="note">
+
+      <span class="flower" aria-hidden="true">✳</span>
+
+      <div class="tiny">
+        A NOTE FROM US.
+      </div>
+
+      <h2>
+        Less ordinary.<br>
+        More tasty.
+      </h2>
+
+      <div class="between">
+
+        <span style="font-size:12px">
+          좋은 음식에 대한<br>
+          우리만의 생각.
+        </span>
+
+        <a
+          href="#journal"
+          class="arrow"
+          aria-label="브랜드 이야기"
+        >
+          ↗
+        </a>
+
+      </div>
+
+    </div>
+
+    <div
+      class="tile"
+      onclick="openProduct(1)"
+      role="button"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openProduct(1)"
+    >
+
+      <img
+        src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=85"
+        alt="다크 초콜릿"
+      >
+
+      <div class="tile-label">
+
+        <span>A little chocolate.</span>
+        <span>↗</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     BRAND BENEFITS
+======================================== -->
+
+<div class="ticker ticker-top">
+
+  <div class="ticker-inner">
+
+    <div class="ticker-group">
+
+      <span>✳ REAL INGREDIENTS　　✳ A LITTLE MORE DELICIOUS　　✳ MADE FOR EVERYDAY　　</span>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCT SHOP
+======================================== -->
+
+<section class="section shop" id="shop">
+
+  <aside class="reveal">
+
+    <div class="tiny">
+      THE PANTRY
+    </div>
+
+    <h2>
+      Find your<br>
+      flavor.
+    </h2>
+
+    <div class="filters">
+
+      <button
+        class="filter active"
+        type="button"
+        onclick="filterProducts('ALL',this)"
+      >
+        전체 상품 (06)
+      </button>
+
+      <button
+        class="filter"
+        type="button"
+        onclick="filterProducts('GRANOLA',this)"
+      >
+        그래놀라
+      </button>
+
+      <button
+        class="filter"
+        type="button"
+        onclick="filterProducts('SNACK',this)"
+      >
+        스낵
+      </button>
+
+      <button
+        class="filter"
+        type="button"
+        onclick="filterProducts('PANTRY',this)"
+      >
+        식재료
+      </button>
+
+    </div>
+
+  </aside>
+
+  <div class="shelf" id="productShelf"></div>
+
+</section>
+
+<!-- ========================================
+     SEASONAL CAMPAIGN
+======================================== -->
+
+<section class="campaign reveal">
+
+  <div class="campaign-copy">
+
+    <span class="pill">
+      SEASONAL COLLECTION
+    </span>
+
+    <h2>
+      The slow<br>
+      morning club.
+    </h2>
+
+    <p>
+      조금 느긋하게 시작해도 괜찮아요.<br>
+      여유로운 아침을 위한 바이트 베러의 특별한 구성.
+    </p>
+
+    <strong style="font-size:15px">
+      모닝 스타터 세트 · 39,900원
+    </strong>
+
+    <button
+      class="solid"
+      type="button"
+      onclick="openProduct(6)"
+    >
+      DISCOVER THE SET　↗
+    </button>
+
+  </div>
+
+  <div class="imgwrap">
+
+    <img
+      src="img/caroucel4.jpg"
+      alt="여유로운 아침 식탁"
+      loading="lazy"
+    >
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     INFINITE MOVING TYPOGRAPHY
+======================================== -->
+
+
+
+<!-- ========================================
+     RECIPES
+======================================== -->
+
+<section class="section" id="recipes">
+
+  <div class="section-head reveal">
+
+    <div>
+
+      <div class="tiny">
+        IN THE KITCHEN
+      </div>
+
+      <h2>What's cooking?</h2>
+
+      <p style="margin:10px 0 0">
+        바이트 베러와 함께 만드는 맛있는 일상.
+      </p>
+
+    </div>
+
+    <button
+      class="textbtn"
+      type="button"
+      onclick="openAllRecipes()"
+    >
+      ALL RECIPES ↗
+    </button>
+
+  </div>
+
+  <div class="recipe-grid">
+
+    <article
+      class="recipe reveal"
+      onclick="openRecipe(0)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openRecipe(0)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=1000&q=85"
+          alt="과일 그래놀라 볼"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="meta">
+        <span>BREAKFAST</span>
+        <span>10 MIN</span>
+      </div>
+
+      <h3>상큼한 베리 그래놀라</h3>
+
+      <p>하루의 시작을 가볍고 맛있게.　↗</p>
+
+    </article>
+
+    <article
+      class="recipe reveal"
+      style="--delay:100ms"
+      onclick="openRecipe(1)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openRecipe(1)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=85"
+          alt="과일 토스트"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="meta">
+        <span>BRUNCH</span>
+        <span>15 MIN</span>
+      </div>
+
+      <h3>허니 프렌치 토스트</h3>
+
+      <p>주말의 달콤한 브런치.　↗</p>
+
+    </article>
+
+    <article
+      class="recipe reveal"
+      style="--delay:200ms"
+      onclick="openRecipe(2)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openRecipe(2)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85"
+          alt="신선한 샐러드"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="meta">
+        <span>LUNCH</span>
+        <span>15 MIN</span>
+      </div>
+
+      <h3>데일리 그린 샐러드</h3>
+
+      <p>신선함을 가득 담은 한 접시.　↗</p>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     DAILY ROUTINE
+======================================== -->
+
+<section class="routine">
+
+  <div class="reveal">
+
+    <div class="tiny">
+      YOUR DAILY RITUAL
+    </div>
+
+    <h2>
+      A bite for<br>
+      every moment.
+    </h2>
+
+    <p>하루의 모든 순간에 어울리는 맛.</p>
+
+  </div>
+
+  <div class="routine-grid">
+
+    <div
+      class="routine-card reveal"
+      onclick="openProduct(0)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openProduct(0)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=500&q=85"
+          alt="아침 곡물 식사"
+          loading="lazy"
+        >
+
+      </div>
+
+      <h3>08:00 AM</h3>
+
+      <small>기분 좋은 아침 ↗</small>
+
+    </div>
+
+    <div
+      class="routine-card reveal"
+      style="--delay:100ms"
+      onclick="openProduct(4)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openProduct(4)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=500&q=85"
+          alt="견과 간식"
+          loading="lazy"
+        >
+
+      </div>
+
+      <h3>03:00 PM</h3>
+
+      <small>오후의 작은 휴식 ↗</small>
+
+    </div>
+
+    <div
+      class="routine-card reveal"
+      style="--delay:200ms"
+      onclick="openProduct(1)"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter')openProduct(1)"
+    >
+
+      <div class="imgwrap">
+
+        <img
+          src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=500&q=85"
+          alt="초콜릿"
+          loading="lazy"
+        >
+
+      </div>
+
+      <h3>08:00 PM</h3>
+
+      <small>달콤한 하루의 마무리 ↗</small>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     CUSTOMER REVIEWS
+======================================== -->
+
+<section class="section" id="reviews">
+
+  <div class="section-head reveal">
+
+    <div>
+
+      <div class="tiny">
+        WORDS FROM OUR TABLE
+      </div>
+
+      <h2>Love at first bite.</h2>
+
+      <p>고객님들이 직접 경험하고 전하는 솔직한 이야기</p>
+
+    </div>
+
+    <span class="tiny">REVIEW</span>
+
+  </div>
+
+  <div class="reviews">
+
+    <article class="review reveal">
+
+      <div class="stars">★★★★★</div>
+
+      <p>
+        “너무 달지 않고 곡물 특유의 고소한 풍미가 살아 있어서 매일 아침 부담 없이 즐기기 좋아요. 특히 요거트와 함께 먹으면 바삭한 그래놀라의 식감과 부드러운 요거트가 잘 어우러져 더욱 맛있어요. 간편하게 아침 식사를 챙기기에도 좋고, 출출할 때 가벼운 간식으로 먹기에도 딱 좋은 것 같아요. 자극적이지 않고 담백한 맛이라 매일 먹어도 질리지 않을 것 같아 만족스럽습니다.”
+      </p>
+
+      <small>yjy***</small>
+
+      <div class="review-product">
+        오리지널 크런치 그래놀라
+      </div>
+
+    </article>
+
+    <article
+      class="review reveal"
+      style="--delay:100ms"
+    >
+
+      <div class="stars">★★★★★</div>
+
+      <p>
+        “오후에 잠깐 여유를 즐기고 싶을 때 커피와 함께 먹기 정말 좋은 초콜릿이에요. 카카오 특유의 깊고 진한 풍미가 느껴지면서도 지나치게 달거나 쓰지 않아 부담 없이 즐길 수 있어요. 입안에서 부드럽게 녹는 식감도 좋고, 특히 아메리카노와 함께 먹으면 초콜릿의 풍미가 더욱 풍부하게 느껴집니다. 일하다가 당이 떨어지거나 기분 전환이 필요할 때 한두 조각씩 먹기에도 좋아요. 패키지 디자인도 깔끔하고 고급스러워서 가벼운 선물용으로도 좋을 것 같아요.”
+      </p>
+
+      <small>sj****</small>
+
+      <div class="review-product">
+        다크 초코 크런치
+      </div>
+
+    </article>
+
+    <article
+      class="review reveal"
+      style="--delay:200ms"
+    >
+
+      <div class="stars">★★★★★</div>
+
+      <p>
+        “아침에 간단하게 식사를 챙기고 싶을 때 부담 없이 먹기 좋아요. 은은한 달콤함이 느껴지면서도 맛이 과하지 않아 아침 토스트와 특히 잘 어울립니다. 커피나 우유를 곁들이면 간단하면서도 든든한 아침 식사를 즐길 수 있어요. 바쁜 출근 준비 시간에도 간편하게 챙겨 먹기 좋고, 오후에 출출할 때 가벼운 간식으로 즐기기에도 만족스러워요. 매일 먹어도 질리지 않는 편안한 맛이라 꾸준히 찾게 될 것 같습니다.”
+      </p>
+
+      <small>asy*****</small>
+
+      <div class="review-product">
+        스위트 허니 스프레드
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     BRAND JOURNAL
+======================================== -->
+
+<section class="journal reveal" id="journal">
+
+  <div class="journal-copy">
+
+    <div class="tiny">
+      05 / THE BITE JOURNAL
+    </div>
+
+    <div>
+
+      <h2>
+        좋은 맛은<br>
+        어디에서 시작될까.
+      </h2>
+
+      <p>
+        좋은 재료를 고르는 순간부터 식탁에 오르기까지.
+        바이트 베러가 음식을 대하는 태도와
+        그 안에 담긴 이야기를 전합니다.
+      </p>
+
+    </div>
+
+    <button
+      class="arrow"
+      type="button"
+      onclick="openStory()"
+      aria-label="브랜드 이야기 자세히 보기"
+    >
+      ↗
+    </button>
+
+  </div>
+
+  <div class="imgwrap">
+
+    <img
+      src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85"
+      alt="다양한 신선한 식재료"
+      loading="lazy"
+    >
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     LIFESTYLE GALLERY
+======================================== -->
+
+<section class="section" id="gallery">
+
+  <div class="section-head reveal">
+
+    <div>
+
+      <div class="tiny">
+        AROUND OUR TABLE
+      </div>
+
+      <h2>Life, in little bites.</h2>
+
+      <p>일상 속 맛있는 순간들을 모았습니다.</p>
+
+    </div>
+
+    <span class="tiny">@BITEBETTER</span>
+
+  </div>
+
+  <div class="social-grid" id="galleryGrid"></div>
+
+</section>
+
+<!-- ========================================
+     NEWSLETTER
+======================================== -->
+
+<section class="newsletter">
+
+  <div class="reveal">
+
+    <div class="tiny">
+      LETTERS FROM OUR KITCHEN
+    </div>
+
+    <h2>
+      Something tasty<br>
+      in your inbox.
+    </h2>
+
+    <p>
+      새로운 제품과 레시피, 브랜드 소식을 전해드립니다.
+    </p>
+
+  </div>
+
+  <form id="newsletterForm">
+
+    <input
+      type="email"
+      name="email"
+      placeholder="이메일 주소를 입력해 주세요"
+      aria-label="이메일 주소"
+      required
+    >
+
+    <button type="submit">
+      SUBSCRIBE ↗
+    </button>
+
+  </form>
+
+</section>
+
+</main>
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+
+<footer class="footer">
+
+  <div class="footgrid">
+
+    <div>
+
+      <div class="logo footer-logo">
+  <img src="img/logo.png" alt="BITE BETTER">
+</div>
+
+      <p>
+        일상의 작은 순간을 맛있게.<br>
+        FOOD FOR CURIOUS PEOPLE.
+      </p>
+
+    </div>
+
+    <div>
+
+      <strong class="tiny">SHOP</strong>
+
+      <p>
+
+        <a
+          href="#shop"
+          onclick="selectCategory('ALL')"
+        >
+          전체 상품
+        </a><br>
+
+        <a
+          href="#shop"
+          onclick="selectCategory('GRANOLA')"
+        >
+          그래놀라
+        </a><br>
+
+        <a
+          href="#shop"
+          onclick="selectCategory('SNACK')"
+        >
+          스낵
+        </a>
+
+      </p>
+
+    </div>
+
+    <div>
+
+      <strong class="tiny">DISCOVER</strong>
+
+      <p>
+        <a href="#journal">브랜드 이야기</a><br>
+        <a href="#recipes">레시피</a><br>
+        <a href="#journal">저널</a>
+      </p>
+
+    </div>
+
+    <div>
+
+      <strong class="tiny">SUPPORT</strong>
+
+      <p>
+
+        <a
+          href="#"
+          onclick="event.preventDefault();openFaq()"
+        >
+          자주 묻는 질문
+        </a><br>
+
+        <a
+          href="#"
+          onclick="event.preventDefault();openFaq()"
+        >
+          배송 및 교환
+        </a><br>
+
+        평일 09:00–18:00
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="copyright">
+
+    <span>© 2026 BITE BETTER.</span>
+    <span>BAE SEONG UN ALL RIGHTS RESERVED.</span>
+
+  </div>
+
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button
+  class="topbtn"
+  id="topButton"
+  type="button"
+  onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})"
+  aria-label="맨 위로 이동"
+>
+  ↑
+</button>
+
+<!-- SIDE DRAWER -->
+
+<div
+  class="overlay"
+  id="overlay"
+  onclick="if(event.target===this)closeDrawer()"
+>
+
+  <div
+    class="drawer"
+    id="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="상세 정보"
+  ></div>
+
+</div>
+
+<!-- TOAST -->
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script>
+
+/* ========================================
+   PRODUCT DATA
+======================================== */
+
+const products = [
+
+  {
+    name:'오리지널 크런치 그래놀라',
+    category:'GRANOLA',
+    price:14900,
+    image:'img/product1.jpg',
+    tag:'BEST',
+    description:'고소하고 바삭한 곡물의 풍미.'
+  },
+
+  {
+    name:'다크 초코 크런치',
+    category:'SNACK',
+    price:8900,
+     image:'img/product2.jpg',
+    tag:'NEW',
+    description:'진한 초콜릿의 달콤한 즐거움.'
+  },
+
+  {
+    name:'스위트 허니 스프레드',
+    category:'PANTRY',
+    price:18900,
+    image:'img/product4.jpg',
+    tag:'',
+    description:'부드러운 단맛을 더하는 벌꿀.'
+  },
+
+  {
+    name:'베리 믹스 그래놀라',
+    category:'GRANOLA',
+    price:16900,
+    image:'img/product5.jpg',
+    tag:'',
+    description:'상큼한 베리와 고소한 곡물의 조합.'
+  },
+
+  {
+    name:'데일리 로스티드 넛츠',
+    category:'SNACK',
+    price:11900,
+    image:'img/product6.jpg',
+    tag:'',
+    description:'간편하게 즐기는 고소한 견과류.'
+  },
+
+  {
+    name:'데일리 올리브오일',
+    category:'PANTRY',
+    price:24900,
+     image:'img/product3.jpg',
+    tag:'',
+    description:'식탁에 풍미를 더하는 올리브오일.'
+  },
+
+  {
+    name:'모닝 스타터 세트',
+    category:'SET',
+    price:39900,
+    image:'img/product7.jpg',
+    tag:'SEASONAL',
+    description:'그래놀라와 견과류, 벌꿀로 구성한 아침 식사 세트.'
+  }
+
+];
+
+/* ========================================
+   RECIPE DATA
+======================================== */
+
+const recipes = [
+
+  {
+    name:'상큼한 베리 그래놀라 볼',
+    image:'photo-1511690743698-d9d85f2fbf38',
+    time:'10분',
+    ingredients:'플레인 요거트 150g, 그래놀라 40g, 베리 50g, 벌꿀 약간',
+    instructions:'그릇에 요거트를 담고 그래놀라와 베리를 올린 뒤 벌꿀을 곁들여 완성합니다.',
+    product:0
+  },
+
+  {
+    name:'허니 프렌치 토스트',
+    image:'photo-1484723091739-30a097e8f929',
+    time:'15분',
+    ingredients:'식빵 2장, 달걀 1개, 우유 50ml, 벌꿀, 과일',
+    instructions:'달걀과 우유를 섞어 식빵을 적신 뒤 팬에 양면을 노릇하게 익힙니다. 과일과 벌꿀을 올립니다.',
+    product:2
+  },
+
+  {
+    name:'데일리 그린 샐러드',
+    image:'photo-1512621776951-a57141f2eefd',
+    time:'15분',
+    ingredients:'샐러드 채소, 토마토, 견과류, 올리브오일, 레몬즙',
+    instructions:'채소를 씻어 물기를 제거하고 토마토와 견과류를 더합니다. 올리브오일과 레몬즙을 섞어 곁들입니다.',
+    product:5
+  }
+
+];
+
+/* ========================================
+   GALLERY DATA
+======================================== */
+
+const galleryImages = [
+
+  'photo-1517673400267-0251440c45dc',
+  'photo-1484723091739-30a097e8f929',
+  'photo-1533089860892-a7c6f0a88666',
+  'photo-1511381939415-e44015466834',
+  'photo-1512621776951-a57141f2eefd'
+
+];
+
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+const cart = {};
+
+const overlay = document.getElementById('overlay');
+const drawer = document.getElementById('drawer');
+const toast = document.getElementById('toast');
+
+let toastTimer;
+let lastFocusedElement = null;
+
+/* ========================================
+   UTILITY FUNCTIONS
+======================================== */
+
+function formatPrice(price) {
+
+  return price.toLocaleString('ko-KR') + '원';
+
+}
+
+function imageUrl(id,width = 900) {
+
+  if (id.startsWith('img/')) {
+    return id;
+  }
+
+  return (
+    'https://images.unsplash.com/' +
+    id +
+    '?auto=format&fit=crop&w=' +
+    width +
+    '&q=85'
+  );
+
+}
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+const revealObserver =
+  typeof IntersectionObserver !== 'undefined'
+
+    ? new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if(entry.isIntersecting) {
+
+            entry.target.classList.remove('pending');
+
+            revealObserver.unobserve(entry.target);
+
+          }
+
+        });
+
+      },{
+        threshold:.08
+      })
+
+    : null;
+
+function observeReveal() {
+
+  if(!revealObserver) return;
+
+  if(
+    window.matchMedia(
+      '(prefers-reduced-motion:reduce)'
+    ).matches
+  ) return;
+
+  document.querySelectorAll(
+    '.reveal:not([data-observed])'
+  ).forEach(element => {
+
+    element.dataset.observed = 'true';
+
+    const rect = element.getBoundingClientRect();
+
+    if(rect.top > window.innerHeight) {
+
+      element.classList.add('pending');
+
+    }
+
+    revealObserver.observe(element);
+
+  });
+
+}
+
+/* ========================================
+   SCROLL PROGRESS & TOP BUTTON
+======================================== */
+
+function updateScroll() {
+
+  const scrollTop = window.scrollY;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  const progress = Math.max(
+    0,
+    Math.min(
+      100,
+      scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0
+    )
+  );
+
+  document.getElementById('progressBar').style.width =
+    progress + '%';
+
+  document.getElementById('topButton').classList.toggle(
+    'visible',
+    scrollTop > 600
+  );
+
+}
+
+window.addEventListener(
+  'scroll',
+  updateScroll,
+  {passive:true}
+);
+
+window.addEventListener('resize',updateScroll);
+
+/* ========================================
+   PRODUCT FILTER
+======================================== */
+
+function filterProducts(category,button) {
+
+  if(button) {
+
+    document.querySelectorAll('.filter').forEach(item => {
+
+      item.classList.remove('active');
+
+    });
+
+    button.classList.add('active');
+
+  }
+
+  const shelf = document.getElementById('productShelf');
+
+  if(revealObserver) {
+
+    shelf.querySelectorAll('.reveal').forEach(element => {
+
+      revealObserver.unobserve(element);
+
+    });
+
+  }
+
+  shelf.innerHTML = products.slice(0,6).map(
+    (product,index) => {
+
+      if(
+        category !== 'ALL' &&
+        product.category !== category
+      ) {
+
+        return '';
+
+      }
+
+      return `
+
+        <article
+          class="product reveal"
+          style="--delay:${(index % 3) * 90}ms"
+          tabindex="0"
+          onclick="openProduct(${index})"
+          onkeydown="if(event.key==='Enter' && event.target===this)openProduct(${index})"
+        >
+
+          <div class="photo">
+
+            <img
+              src="${imageUrl(product.image)}"
+              alt="${product.name}"
+              loading="lazy"
+            >
+
+            ${
+              product.tag
+                ? `<span class="tag">${product.tag}</span>`
+                : ''
+            }
+
+            <button
+              class="quick"
+              type="button"
+              onclick="event.stopPropagation();addToCart(${index},false)"
+            >
+              ADD TO BAG　＋
+            </button>
+
+          </div>
+
+          <h3>${product.name}</h3>
+
+          <small>${product.description}</small>
+
+          <div class="price">
+
+            <span>${formatPrice(product.price)}</span>
+
+            <button
+              type="button"
+              aria-label="${product.name} 상세 보기"
+            >
+              ＋
+            </button>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }
+  ).join('');
+
+  observeReveal();
+
+}
+
+function selectCategory(category) {
+
+  const categories = [
+    'ALL',
+    'GRANOLA',
+    'SNACK',
+    'PANTRY'
+  ];
+
+  const buttons = document.querySelectorAll('.filter');
+
+  const index = categories.indexOf(category);
+
+  filterProducts(category,buttons[index]);
+
+}
+
+/* ========================================
+   SIDE DRAWER
+======================================== */
+
+function openDrawer(content) {
+
+  if(!overlay.classList.contains('open')) {
+
+    lastFocusedElement = document.activeElement;
+
+  }
+
+  drawer.innerHTML = `
+
+    <button
+      class="close"
+      type="button"
+      onclick="closeDrawer()"
+      aria-label="닫기"
+    >
+      ×
+    </button>
+
+    <div class="drawer-clear"></div>
+
+    ${content}
+
+  `;
+
+  overlay.classList.add('open');
+
+  document.body.classList.add('drawer-open');
+
+  drawer.scrollTop = 0;
+
+  drawer.querySelector('.close').focus();
+
+}
+
+function closeDrawer() {
+
+  if(!overlay.classList.contains('open')) return;
+
+  overlay.classList.remove('open');
+
+  document.body.classList.remove('drawer-open');
+
+  if(lastFocusedElement) {
+
+    lastFocusedElement.focus();
+
+  }
+
+}
+
+/* KEYBOARD FOCUS */
+
+document.addEventListener('keydown',event => {
+
+  if(event.key === 'Escape') {
+
+    closeDrawer();
+
+  }
+
+  if(
+    event.key === 'Tab' &&
+    overlay.classList.contains('open')
+  ) {
+
+    const focusable = drawer.querySelectorAll(
+      'button, a[href], input, select, textarea, summary, [tabindex="0"]'
+    );
+
+    if(!focusable.length) return;
+
+    const first = focusable[0];
+
+    const last = focusable[focusable.length - 1];
+
+    if(
+      event.shiftKey &&
+      document.activeElement === first
+    ) {
+
+      event.preventDefault();
+
+      last.focus();
+
+    } else if(
+      !event.shiftKey &&
+      document.activeElement === last
+    ) {
+
+      event.preventDefault();
+
+      first.focus();
+
+    }
+
+  }
+
+});
+
+/* ========================================
+   PRODUCT DETAIL
+======================================== */
+
+function openProduct(index) {
+
+  const product = products[index];
+
+  if(!product) return;
+
+  openDrawer(`
+
+    <img
+      src="${imageUrl(product.image)}"
+      alt="${product.name}"
+    >
+
+    <p class="tiny">${product.category}</p>
+
+    <h2>${product.name}</h2>
+
+    <p>${product.description}</p>
+
+    <strong>${formatPrice(product.price)}</strong>
+
+    <button
+      class="solid"
+      type="button"
+      onclick="addToCart(${index})"
+    >
+      장바구니 담기　＋
+    </button>
+
+  `);
+
+}
+
+/* ========================================
+   SHOPPING CART
+======================================== */
+
+function updateCartCount() {
+
+  const total = Object.values(cart).reduce(
+    (sum,quantity) => sum + quantity,
+    0
+  );
+
+  document.getElementById('cartCount').textContent =
+    total;
+
+}
+
+function addToCart(index,close = true) {
+
+  cart[index] = (cart[index] || 0) + 1;
+
+  updateCartCount();
+
+  if(close) {
+
+    closeDrawer();
+
+  }
+
+  showToast('장바구니에 상품을 담았습니다.');
+
+}
+
+function changeQuantity(index,amount) {
+
+  cart[index] = (cart[index] || 0) + amount;
+
+  if(cart[index] <= 0) {
+
+    delete cart[index];
+
+  }
+
+  updateCartCount();
+
+  openCart();
+
+}
+
+function openCart() {
+
+  const keys = Object.keys(cart);
+
+  if(keys.length === 0) {
+
+    openDrawer(`
+
+      <h2>YOUR BAG.</h2>
+
+      <p>장바구니가 비어 있습니다.</p>
+
+      <button
+        class="solid"
+        type="button"
+        onclick="closeDrawer();document.getElementById('shop').scrollIntoView()"
+      >
+        상품 둘러보기 ↗
+      </button>
+
+    `);
+
+    return;
+
+  }
+
+  const totalPrice = keys.reduce((sum,index) => {
+
+    return sum + products[index].price * cart[index];
+
+  },0);
+
+  const cartItems = keys.map(index => {
+
+    const product = products[index];
+
+    return `
+
+      <div class="cartrow">
+
+        <div>
+
+          <strong>${product.name}</strong>
+
+          <p>${formatPrice(product.price * cart[index])}</p>
+
+        </div>
+
+        <div>
+
+          <button
+            type="button"
+            onclick="changeQuantity(${index},-1)"
+            aria-label="수량 줄이기"
+          >
+            −
+          </button>
+
+          ${cart[index]}
+
+          <button
+            type="button"
+            onclick="changeQuantity(${index},1)"
+            aria-label="수량 늘리기"
+          >
+            ＋
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+  openDrawer(`
+
+    <h2>YOUR BAG.</h2>
+
+    ${cartItems}
+
+    <p>
+      총 금액　
+      <strong>${formatPrice(totalPrice)}</strong>
+    </p>
+
+    <button
+      class="solid"
+      type="button"
+      onclick="closeDrawer();showToast('결제 서비스 준비 중입니다.')"
+    >
+      주문하기 ↗
+    </button>
+
+  `);
+
+}
+
+/* ========================================
+   RECIPE DETAIL
+======================================== */
+
+function openRecipe(index) {
+
+  const recipe = recipes[index];
+
+  openDrawer(`
+
+    <img
+      src="${imageUrl(recipe.image)}"
+      alt="${recipe.name}"
+    >
+
+    <p class="tiny">
+      RECIPE / ${recipe.time}
+    </p>
+
+    <h2>${recipe.name}</h2>
+
+    <strong>준비 재료</strong>
+
+    <p>${recipe.ingredients}</p>
+
+    <strong>만드는 방법</strong>
+
+    <p>${recipe.instructions}</p>
+
+    <button
+      class="solid"
+      type="button"
+      onclick="openProduct(${recipe.product})"
+    >
+      레시피 속 상품 만나보기 ↗
+    </button>
+
+  `);
+
+}
+
+function openAllRecipes() {
+
+  const recipeList = recipes.map((recipe,index) => {
+
+    return `
+
+      <div
+        class="recipe-index-item"
+        tabindex="0"
+        onclick="openRecipe(${index})"
+        onkeydown="if(event.key==='Enter')openRecipe(${index})"
+      >
+
+        <img
+          src="${imageUrl(recipe.image)}"
+          alt="${recipe.name}"
+        >
+
+        <h3>${recipe.name} ↗</h3>
+
+        <p>${recipe.time}</p>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+  openDrawer(`
+
+    <h2>RECIPE INDEX.</h2>
+
+    ${recipeList}
+
+  `);
+
+}
+
+/* ========================================
+   BRAND STORY
+======================================== */
+
+function openStory() {
+
+  openDrawer(`
+
+    <p class="tiny">
+      THE BITE JOURNAL / 001
+    </p>
+
+    <h2>좋은 맛은 어디에서 시작될까.</h2>
+
+    <img
+      src="${imageUrl('photo-1490645935967-10de6ba17061')}"
+      alt="신선한 식재료"
+    >
+
+    <p>
+      우리는 음식이 일상의 작은 기쁨이 될 수 있다고 믿습니다.
+      좋은 재료의 본연의 풍미와 즐거운 조합을 고민하며,
+      매일의 식탁에 새로운 경험을 더합니다.
+    </p>
+
+    <p>
+      거창하지 않아도 충분히 특별한 한 입.
+      그것이 바이트 베러가 추구하는 음식입니다.
+    </p>
+
+  `);
+
+}
+
+/* ========================================
+   GALLERY
+======================================== */
+
+function renderGallery() {
+
+  document.getElementById('galleryGrid').innerHTML =
+    galleryImages.map((id,index) => {
+
+      return `
+
+        <button
+          class="reveal"
+          style="--delay:${index * 70}ms"
+          type="button"
+          onclick="openGallery(${index})"
+          aria-label="갤러리 사진 ${index + 1}"
+        >
+
+          <img
+            src="${imageUrl(id,500)}"
+            alt="라이프스타일 사진 ${index + 1}"
+            loading="lazy"
+          >
+
+        </button>
+
+      `;
+
+    }).join('');
+
+}
+
+function openGallery(index) {
+
+  const total = galleryImages.length;
+
+  const previous = (index - 1 + total) % total;
+
+  const next = (index + 1) % total;
+
+  openDrawer(`
+
+    <img
+      src="${imageUrl(galleryImages[index],1200)}"
+      alt="라이프스타일 갤러리 ${index + 1}"
+    >
+
+    <p class="tiny">
+      AROUND OUR TABLE / 0${index + 1}
+    </p>
+
+    <h2>Life, in little bites.</h2>
+
+    <div class="between">
+
+      <button
+        class="arrow"
+        type="button"
+        onclick="openGallery(${previous})"
+        aria-label="이전 이미지"
+      >
+        ←
+      </button>
+
+      <span class="tiny">
+        ${index + 1} / ${total}
+      </span>
+
+      <button
+        class="arrow"
+        type="button"
+        onclick="openGallery(${next})"
+        aria-label="다음 이미지"
+      >
+        →
+      </button>
+
+    </div>
+
+  `);
+
+}
+
+/* ========================================
+   LOGIN
+======================================== */
+
+function openLogin() {
+
+  openDrawer(`
+
+    <h2>Welcome back.</h2>
+
+    <form id="loginForm">
+
+      <input
+        class="login-input"
+        type="email"
+        placeholder="이메일"
+        aria-label="이메일"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        class="login-input"
+        type="password"
+        placeholder="비밀번호"
+        aria-label="비밀번호"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="solid" type="submit">
+        LOGIN ↗
+      </button>
+
+    </form>
+
+  `);
+
+  document.getElementById('loginForm').addEventListener(
+    'submit',
+    event => {
+
+      event.preventDefault();
+
+      closeDrawer();
+
+      showToast('로그인 서비스 준비 중입니다.');
+
+    }
+  );
+
+}
+
+/* ========================================
+   FAQ
+======================================== */
+
+function openFaq() {
+
+  openDrawer(`
+
+    <h2>FAQ.</h2>
+
+    <p>운영 정책 확정 전의 디자인 예시입니다.</p>
+
+    <details>
+
+      <summary>배송은 얼마나 걸리나요?</summary>
+
+      <p>실제 배송 정책은 추후 안내됩니다.</p>
+
+    </details>
+
+    <hr>
+
+    <details>
+
+      <summary>교환 및 반품은 어떻게 하나요?</summary>
+
+      <p>실제 교환 및 반품 정책은 추후 안내됩니다.</p>
+
+    </details>
+
+  `);
+
+}
+
+/* ========================================
+   NEWSLETTER
+======================================== */
+
+document.getElementById('newsletterForm').addEventListener(
+  'submit',
+  event => {
+
+    event.preventDefault();
+
+    showToast('뉴스레터 서비스 준비 중입니다.');
+
+    event.target.reset();
+
+  }
+);
+
+/* ========================================
+   TOAST NOTIFICATION
+======================================== */
+
+function showToast(message) {
+
+  toast.textContent = message;
+
+  toast.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove('show');
+
+  },2600);
+
+}
+
+/* ========================================
+   SEAMLESS INFINITE MARQUEE
+======================================== */
+
+function initMarquee() {
+
+  const ticker = document.querySelector('.ticker');
+
+  if(!ticker) return;
+
+  const track = ticker.querySelector('.ticker-inner');
+
+  const group = track.querySelector('.ticker-group');
+
+  const original = group.firstElementChild.cloneNode(true);
+
+  function buildMarquee() {
+
+    track.querySelectorAll('.ticker-clone').forEach(
+      el => el.remove()
+    );
+
+    group.replaceChildren(original.cloneNode(true));
+
+    if(
+      !ticker.clientWidth ||
+      !group.getBoundingClientRect().width
+    ) return;
+
+    while(
+      group.getBoundingClientRect().width <
+      ticker.clientWidth
+    ) {
+
+      const copy = original.cloneNode(true);
+
+      copy.setAttribute('aria-hidden','true');
+
+      group.appendChild(copy);
+
+    }
+
+    const clone = group.cloneNode(true);
+
+    clone.classList.add('ticker-clone');
+
+    clone.setAttribute('aria-hidden','true');
+
+    track.appendChild(clone);
+
+    /* 슬로건 이동 속도 */
+
+    const speed = 65;
+
+    track.style.animationDuration =
+      `${group.getBoundingClientRect().width / speed}s`;
+
+  }
+
+  buildMarquee();
+
+  window.addEventListener('resize',buildMarquee);
+
+  if(document.fonts) {
+
+    document.fonts.ready.then(buildMarquee);
+
+  }
+
+}
+
+/* ========================================
+   MAIN HERO CAROUSEL
+======================================== */
+
+function initHeroCarousel() {
+
+  const carousel =
+    document.getElementById('heroCarousel');
+
+  if(!carousel) return;
+
+  const slides = Array.from(
+    carousel.querySelectorAll('.hero-slide')
+  );
+
+  if(!slides.length) return;
+
+  const currentNumber =
+    document.getElementById('heroCurrent');
+
+  const totalNumber =
+    document.getElementById('heroTotal');
+
+  const progress =
+    document.getElementById('heroProgress');
+
+  const prevButton =
+    document.getElementById('heroPrev');
+
+  const nextButton =
+    document.getElementById('heroNext');
+
+  const pauseButton =
+    document.getElementById('heroPause');
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion:reduce)'
+  );
+
+  /* 캐러셀 자동 전환 시간 : 5초 */
+
+  const duration = 5000;
+
+  let currentIndex = 0;
+
+  let timer = null;
+
+  let progressAnimation = null;
+
+  let isPlaying = !reducedMotion.matches;
+
+  let dragStartX = 0;
+
+  let dragStartY = 0;
+
+  let isDragging = false;
+
+  let activePointer = null;
+
+  let focusInside = false;
+
+  totalNumber.textContent =
+    String(slides.length).padStart(2,'0');
+
+  /* PROGRESS BAR */
+
+  function resetProgress() {
+
+    if(progressAnimation) {
+
+      progressAnimation.cancel();
+
+      progressAnimation = null;
+
+    }
+
+    progress.style.transition = 'none';
+
+    progress.style.transform = 'scaleX(0)';
+
+  }
+
+  function startProgress() {
+
+    resetProgress();
+
+    if(!isPlaying || document.hidden) return;
+
+    if(typeof progress.animate === 'function') {
+
+      progressAnimation = progress.animate(
+        [
+          {transform:'scaleX(0)'},
+          {transform:'scaleX(1)'}
+        ],
+        {
+          duration:duration,
+          easing:'linear',
+          fill:'forwards'
+        }
+      );
+
+    } else {
+
+      void progress.offsetWidth;
+
+      progress.style.transition =
+        `transform ${duration}ms linear`;
+
+      progress.style.transform = 'scaleX(1)';
+
+    }
+
+  }
+
+  /* AUTO PLAY */
+
+  function stopAutoplay() {
+
+    clearTimeout(timer);
+
+    timer = null;
+
+    resetProgress();
+
+  }
+
+  function startAutoplay() {
+
+    stopAutoplay();
+
+    if(
+      !isPlaying ||
+      document.hidden ||
+      focusInside ||
+      slides.length < 2
+    ) return;
+
+    startProgress();
+
+    timer = setTimeout(() => {
+
+      showSlide(currentIndex + 1);
+
+    },duration);
+
+  }
+
+  /* SLIDE TRANSITION */
+
+  function showSlide(index) {
+
+    currentIndex =
+      (index + slides.length) % slides.length;
+
+    slides.forEach((slide,i) => {
+
+      const active = i === currentIndex;
+
+      slide.classList.toggle('active',active);
+
+      slide.setAttribute(
+        'aria-hidden',
+        String(!active)
+      );
+
+      slide.querySelectorAll(
+        'button, a[href]'
+      ).forEach(element => {
+
+        element.tabIndex = active ? 0 : -1;
+
+      });
+
+    });
+
+    currentNumber.textContent =
+      String(currentIndex + 1).padStart(2,'0');
+
+    startAutoplay();
+
+  }
+
+  /* PREVIOUS BUTTON */
+
+  prevButton.addEventListener('click',() => {
+
+    showSlide(currentIndex - 1);
+
+  });
+
+  /* NEXT BUTTON */
+
+  nextButton.addEventListener('click',() => {
+
+    showSlide(currentIndex + 1);
+
+  });
+
+  /* PLAY / PAUSE */
+
+  function updatePlayButton() {
+
+    pauseButton.textContent =
+      isPlaying ? 'Ⅱ' : '▷';
+
+    pauseButton.setAttribute(
+      'aria-label',
+      isPlaying
+        ? '자동재생 일시정지'
+        : '자동재생 시작'
+    );
+
+  }
+
+  pauseButton.addEventListener('click',() => {
+
+    isPlaying = !isPlaying;
+
+    updatePlayButton();
+
+    if(isPlaying) {
+
+      startAutoplay();
+
+    } else {
+
+      stopAutoplay();
+
+    }
+
+  });
+
+  /* MOUSE DRAG & MOBILE SWIPE */
+
+  carousel.addEventListener(
+    'pointerdown',
+    event => {
+
+      if(
+        event.target.closest('button, a') ||
+        !event.isPrimary ||
+        event.button !== 0
+      ) return;
+
+      dragStartX = event.clientX;
+
+      dragStartY = event.clientY;
+
+      isDragging = true;
+
+      activePointer = event.pointerId;
+
+      stopAutoplay();
+
+      carousel.setPointerCapture(
+        event.pointerId
+      );
+
+    }
+  );
+
+  carousel.addEventListener(
+    'pointerup',
+    event => {
+
+      if(
+        !isDragging ||
+        event.pointerId !== activePointer
+      ) return;
+
+      const distanceX =
+        event.clientX - dragStartX;
+
+      const distanceY =
+        event.clientY - dragStartY;
+
+      const swipeThreshold = 45;
+
+      isDragging = false;
+
+      activePointer = null;
+
+      if(
+        Math.abs(distanceX) > swipeThreshold &&
+        Math.abs(distanceX) > Math.abs(distanceY)
+      ) {
+
+        if(distanceX < 0) {
+
+          showSlide(currentIndex + 1);
+
+        } else {
+
+          showSlide(currentIndex - 1);
+
+        }
+
+      } else {
+
+        startAutoplay();
+
+      }
+
+    }
+  );
+
+  function cancelDrag() {
+
+    if(!isDragging) return;
+
+    isDragging = false;
+
+    activePointer = null;
+
+    startAutoplay();
+
+  }
+
+  carousel.addEventListener(
+    'pointercancel',
+    cancelDrag
+  );
+
+  carousel.addEventListener(
+    'lostpointercapture',
+    cancelDrag
+  );
+
+  carousel.addEventListener(
+    'dragstart',
+    event => event.preventDefault()
+  );
+
+  /* KEYBOARD NAVIGATION */
+
+  carousel.addEventListener(
+    'keydown',
+    event => {
+
+      if(event.key === 'ArrowLeft') {
+
+        event.preventDefault();
+
+        prevButton.focus();
+
+        showSlide(currentIndex - 1);
+
+      }
+
+      if(event.key === 'ArrowRight') {
+
+        event.preventDefault();
+
+        nextButton.focus();
+
+        showSlide(currentIndex + 1);
+
+      }
+
+    }
+  );
+
+  /* PAUSE WHILE PRODUCT BUTTON IS FOCUSED */
+
+  carousel.addEventListener('focusin',event => {
+
+    focusInside = Boolean(
+      event.target.closest('.hero-slide')
+    );
+
+    if(focusInside) {
+
+      stopAutoplay();
+
+    } else {
+
+      startAutoplay();
+
+    }
+
+  });
+
+  carousel.addEventListener('focusout',event => {
+
+    if(!carousel.contains(event.relatedTarget)) {
+
+      focusInside = false;
+
+      startAutoplay();
+
+    }
+
+  });
+
+  /* PAUSE WHEN BROWSER TAB IS HIDDEN */
+
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if(document.hidden) {
+
+        stopAutoplay();
+
+      } else {
+
+        startAutoplay();
+
+      }
+
+    }
+  );
+
+  /* REDUCED MOTION */
+
+  function handleMotionPreference(event) {
+
+    isPlaying = !event.matches;
+
+    updatePlayButton();
+
+    startAutoplay();
+
+  }
+
+  if(reducedMotion.addEventListener) {
+
+    reducedMotion.addEventListener(
+      'change',
+      handleMotionPreference
+    );
+
+  }
+
+  /* CAROUSEL INITIALIZATION */
+
+  updatePlayButton();
+
+  showSlide(0);
+
+}
+
+/* ========================================
+   INITIALIZATION
+======================================== */
+
+renderGallery();
+
+filterProducts('ALL');
+
+observeReveal();
+
+updateCartCount();
+
+updateScroll();
+
+initMarquee();
+
+initHeroCarousel();
+
+window.addEventListener('load',updateScroll);
+
+</script>
+
+</body>
+</html>
