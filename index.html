@@ -128,7 +128,6 @@ h2 {
 }
 
 .arrow:hover {
-  transform:rotate(15deg);
   background:var(--text);
   color:#fff;
 }
@@ -328,7 +327,7 @@ h2 {
 .hero-carousel {
   isolation:isolate;
   touch-action:pan-y;
-  cursor:grab;
+  cursor:pointer;
   user-select:none;
 }
 
@@ -1691,6 +1690,15 @@ h2 {
 #reviews .review:hover { transform:none; }
 @media(max-width:650px) { #reviews .review { flex-basis:100%; } #reviews .review-controls .arrow { width:30px; height:30px; font-size:14px; } }
 
+
+/* Inline form validation */
+.newsletter form { position:relative; }
+.newsletter form:has(.field-error) { margin-bottom:25px; }
+.field-error { display:block; color:#a75b50; font-size:11px; line-height:1.5; margin:0 0 8px; }
+.newsletter .field-error { position:absolute; top:100%; left:0; margin-top:6px; }
+.login-input[aria-invalid="true"] { border-color:#a75b50; }
+.newsletter input[aria-invalid="true"] { box-shadow:inset 0 -1px #a75b50; }
+
 </style>
 </head>
 
@@ -1738,17 +1746,12 @@ h2 {
     <span>Eat curious.</span>
   </h1>
 
-  <p>
-    평범한 일상에 더하는 새로운 맛.<br>
-    당신의 식탁을 조금 더 재미있게.
-  </p>
+
 
 </section>
 
 <div class="edition tiny">
 
-  <span>THE GOOD FOOD EDIT.</span>
-  <span>VOL. 01 — 2026</span>
 
 </div>
 
@@ -1772,7 +1775,7 @@ h2 {
 
       <!-- SLIDE 01 -->
 
-      <div class="hero-slide active" aria-hidden="false">
+      <div class="hero-slide active" aria-hidden="false" role="button" data-product="0" aria-label="그래놀라 상품 보기" tabindex="0">
 
         <img
   src="img/caroucel1.jpg"
@@ -1782,9 +1785,7 @@ h2 {
 
         <div class="feature-copy">
 
-          <div class="tiny">
-            01 / THE MORNING EDIT
-          </div>
+          
 
           <div class="between">
 
@@ -1793,14 +1794,7 @@ h2 {
               to something good.
             </h2>
 
-            <button
-              class="arrow"
-              type="button"
-              onclick="openProduct(0)"
-              aria-label="그래놀라 상품 보기"
-            >
-              ↗
-            </button>
+            
 
           </div>
 
@@ -1814,7 +1808,7 @@ h2 {
 
       <!-- SLIDE 02 -->
 
-      <div class="hero-slide" aria-hidden="true">
+      <div class="hero-slide" aria-hidden="true" role="button" data-product="1" aria-label="초콜릿 상품 보기" tabindex="-1">
 
         <img
   src="img/caroucel2.jpg"
@@ -1824,9 +1818,7 @@ h2 {
 
         <div class="feature-copy">
 
-          <div class="tiny">
-            02 / THE SWEET EDIT
-          </div>
+          
 
           <div class="between">
 
@@ -1835,15 +1827,7 @@ h2 {
               Big happiness.
             </h2>
 
-            <button
-              class="arrow"
-              type="button"
-              onclick="openProduct(1)"
-              aria-label="초콜릿 상품 보기"
-              tabindex="-1"
-            >
-              ↗
-            </button>
+            
 
           </div>
 
@@ -1857,7 +1841,7 @@ h2 {
 
       <!-- SLIDE 03 -->
 
-      <div class="hero-slide" aria-hidden="true">
+      <div class="hero-slide" aria-hidden="true" role="button" data-product="5" aria-label="올리브오일 상품 보기" tabindex="-1">
 
         <img
   src="img/caroucel3.jpg"
@@ -1867,9 +1851,7 @@ h2 {
 
         <div class="feature-copy">
 
-          <div class="tiny">
-            03 / THE FRESH EDIT
-          </div>
+          
 
           <div class="between">
 
@@ -1878,15 +1860,7 @@ h2 {
               New discoveries.
             </h2>
 
-            <button
-              class="arrow"
-              type="button"
-              onclick="openProduct(5)"
-              aria-label="올리브오일 상품 보기"
-              tabindex="-1"
-            >
-              ↗
-            </button>
+            
 
           </div>
 
@@ -1920,13 +1894,13 @@ h2 {
           fill="currentColor"
         >
           <textPath href="#stampCircle">
-            FRESH TASTE ✳ EVERY DAY ✳
+            FRESH TASTE ◆ EVERY DAY ◆
           </textPath>
         </text>
 
       </svg>
 
-      <b>✳</b>
+      <b>◆</b>
 
     </div>
 
@@ -1989,10 +1963,10 @@ h2 {
 
     <div class="note">
 
-      <span class="flower" aria-hidden="true">✳</span>
+      <span class="flower" aria-hidden="true">◆</span>
 
       <div class="tiny">
-        A NOTE FROM US.
+        A NOTE FROM US
       </div>
 
       <h2>
@@ -2055,7 +2029,7 @@ h2 {
 
     <div class="ticker-group">
 
-      <span>✳ REAL INGREDIENTS　　✳ A LITTLE MORE DELICIOUS　　✳ MADE FOR EVERYDAY　　</span>
+      <span>◆ REAL INGREDIENTS　　◆ A LITTLE MORE DELICIOUS　　◆ MADE FOR EVERYDAY　　</span>
 
     </div>
 
@@ -2071,10 +2045,7 @@ h2 {
 
   <aside class="reveal">
 
-    <div class="tiny">
-      THE PANTRY
-    </div>
-
+    
     <h2>
       Find your<br>
       flavor.
@@ -2130,9 +2101,7 @@ h2 {
 
   <div class="campaign-copy">
 
-    <span class="pill">
-      SEASONAL COLLECTION
-    </span>
+   
 
     <h2>
       The slow<br>
@@ -2141,7 +2110,7 @@ h2 {
 
     <p>
       조금 느긋하게 시작해도 괜찮아요.<br>
-      여유로운 아침을 위한 바이트 베러의 특별한 구성.
+      여유로운 아침을 위한 바이트 베러의 특별한 구성
     </p>
 
     <strong style="font-size:15px">
@@ -2153,7 +2122,7 @@ h2 {
       type="button"
       onclick="openProduct(6)"
     >
-      DISCOVER THE SET　↗
+      상품 바로가기
     </button>
 
   </div>
@@ -2185,10 +2154,6 @@ h2 {
   <div class="section-head reveal">
 
     <div>
-
-      <div class="tiny">
-        IN THE KITCHEN
-      </div>
 
       <h2>What's cooking?</h2>
 
@@ -2234,7 +2199,7 @@ h2 {
 
       <h3>상큼한 베리 그래놀라</h3>
 
-      <p>하루의 시작을 가볍고 맛있게.　↗</p>
+      <p>하루의 시작을 가볍고 맛있게　↗</p>
 
     </article>
 
@@ -2263,7 +2228,7 @@ h2 {
 
       <h3>허니 프렌치 토스트</h3>
 
-      <p>주말의 달콤한 브런치.　↗</p>
+      <p>주말의 달콤한 브런치　↗</p>
 
     </article>
 
@@ -2292,7 +2257,7 @@ h2 {
 
       <h3>데일리 그린 샐러드</h3>
 
-      <p>신선함을 가득 담은 한 접시.　↗</p>
+      <p>신선함을 가득 담은 한 접시　↗</p>
 
     </article>
 
@@ -2317,7 +2282,7 @@ h2 {
       every moment.
     </h2>
 
-    <p>하루의 모든 순간에 어울리는 맛.</p>
+    <p>하루의 모든 순간에 어울리는 맛</p>
 
   </div>
 
@@ -2600,7 +2565,7 @@ h2 {
 
   </div>
 
-  <form id="newsletterForm">
+  <form id="newsletterForm" novalidate>
 
     <input
       type="email"
@@ -2715,7 +2680,7 @@ h2 {
   <div class="copyright">
 
     <span>© 2026 BITE BETTER.</span>
-    <span>ALL RIGHTS RESERVED.</span>
+    <span>bae seong un All rights reserved.</span>
 
   </div>
 
@@ -3628,13 +3593,53 @@ function openGallery(index) {
    LOGIN
 ======================================== */
 
+
+/* Brand-styled validation for login and newsletter */
+function validateBrandForm(form) {
+  let firstInvalid = null;
+  form.querySelectorAll('input[required]').forEach((input, index) => {
+    const errorId = form.id + '-error-' + index;
+    document.getElementById(errorId)?.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    let message = '';
+    if (!input.value.trim()) {
+      message = input.type === 'password' ? '비밀번호를 입력해 주세요.' : '이메일 주소를 입력해 주세요.';
+    } else if (input.type === 'email' && input.validity.typeMismatch) {
+      message = '올바른 이메일 주소를 입력해 주세요.';
+    }
+    if (!message) return;
+    const error = document.createElement('span');
+    error.className = 'field-error';
+    error.id = errorId;
+    error.setAttribute('role', 'alert');
+    error.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', errorId);
+    input.insertAdjacentElement('afterend', error);
+    if (!firstInvalid) firstInvalid = input;
+  });
+  if (firstInvalid) firstInvalid.focus();
+  return !firstInvalid;
+}
+document.addEventListener('input', event => {
+  const input = event.target;
+  if (!input.matches('#loginForm input, #newsletterForm input')) return;
+  if (input.value.trim() && input.validity.valid) {
+    const errorId = input.getAttribute('aria-describedby');
+    if (errorId) document.getElementById(errorId)?.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  }
+});
+
 function openLogin() {
 
   openDrawer(`
 
     <h2>Welcome back.</h2>
 
-    <form id="loginForm">
+    <form id="loginForm" novalidate>
 
       <input
         class="login-input"
@@ -3667,6 +3672,7 @@ function openLogin() {
     event => {
 
       event.preventDefault();
+      if (!validateBrandForm(event.currentTarget)) return;
 
       closeDrawer();
 
@@ -3720,6 +3726,7 @@ document.getElementById('newsletterForm').addEventListener(
   event => {
 
     event.preventDefault();
+    if (!validateBrandForm(event.currentTarget)) return;
 
     showToast('뉴스레터 서비스 준비 중입니다.');
 
@@ -3877,6 +3884,8 @@ function initHeroCarousel() {
   let isDragging = false;
 
   let activePointer = null;
+  let maxDragDistance = 0;
+  let pressedSlide = null;
 
   let focusInside = false;
 
@@ -3979,6 +3988,7 @@ function initHeroCarousel() {
       const active = i === currentIndex;
 
       slide.classList.toggle('active',active);
+      slide.tabIndex = active ? 0 : -1;
 
       slide.setAttribute(
         'aria-hidden',
@@ -4068,6 +4078,9 @@ function initHeroCarousel() {
 
       dragStartY = event.clientY;
 
+      pressedSlide = event.target.closest('.hero-slide.active');
+      if(!pressedSlide) return;
+      maxDragDistance = 0;
       isDragging = true;
 
       activePointer = event.pointerId;
@@ -4080,6 +4093,12 @@ function initHeroCarousel() {
 
     }
   );
+
+  carousel.addEventListener('pointermove', event => {
+    if(isDragging && event.pointerId === activePointer) {
+      maxDragDistance = Math.max(maxDragDistance, Math.hypot(event.clientX - dragStartX, event.clientY - dragStartY));
+    }
+  });
 
   carousel.addEventListener(
     'pointerup',
@@ -4118,11 +4137,12 @@ function initHeroCarousel() {
         }
 
       } else {
-
+        if(pressedSlide && pressedSlide.classList.contains('active') && maxDragDistance < 10 && Math.hypot(distanceX,distanceY) < 10) {
+          openProduct(Number(pressedSlide.dataset.product));
+        }
         startAutoplay();
-
       }
-
+      pressedSlide = null;
     }
   );
 
@@ -4158,6 +4178,13 @@ function initHeroCarousel() {
   carousel.addEventListener(
     'keydown',
     event => {
+
+      const slide = event.target.closest('.hero-slide.active');
+      if(slide && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openProduct(Number(slide.dataset.product));
+        return;
+      }
 
       if(event.key === 'ArrowLeft') {
 
